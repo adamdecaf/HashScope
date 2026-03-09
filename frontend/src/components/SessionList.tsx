@@ -170,22 +170,22 @@ export function SessionList({ sessions, selectedSessionId, onSelectSession, onSe
             )}
 
             {/* Peer IP:Port and Message Count */}
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-mono text-xs opacity-90">
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="font-mono text-xs opacity-90 truncate min-w-0" title={session.peer}>
                 {session.peer}
               </span>
-              <Badge variant="secondary">{session.message_count}</Badge>
+              <Badge variant="secondary" className="shrink-0">{session.message_count}</Badge>
             </div>
 
             {/* Pool Connection Status */}
             {session.pool_host && (
               <div className="mt-2 pt-2 border-t">
                 <div className="text-xs font-medium mb-1">Target Pool:</div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs opacity-90">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs opacity-90 truncate min-w-0" title={`${session.pool_host}:${session.pool_port}`}>
                     {session.pool_host}:{session.pool_port}
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Badge
                       variant={session.pool_connected ? "default" : "destructive"}
                       className={session.pool_connected ? "bg-green-600" : "bg-red-600"}
@@ -207,7 +207,7 @@ export function SessionList({ sessions, selectedSessionId, onSelectSession, onSe
                   </div>
                 </div>
                 {session.pool_peer && session.pool_connected && (
-                  <div className="text-xs opacity-75 mt-1">
+                  <div className="text-xs opacity-75 mt-1 truncate" title={`→ ${session.pool_peer}`}>
                     → {session.pool_peer}
                   </div>
                 )}

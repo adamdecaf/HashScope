@@ -165,15 +165,15 @@ export function AgentStatus() {
                 className="border rounded-lg p-4 space-y-3"
               >
                 {/* Agent Header */}
-                <div className="flex items-center justify-between">
-                  <div className="font-mono text-sm font-semibold">{agent.agent_id}</div>
-                  <Badge className={getStateColor(agent.conn_state)}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono text-sm font-semibold truncate min-w-0" title={agent.agent_id}>{agent.agent_id}</div>
+                  <Badge className={`${getStateColor(agent.conn_state)} shrink-0`}>
                     {agent.conn_state}
                   </Badge>
                 </div>
 
                 {/* Pool Target */}
-                <div className="text-xs text-muted-foreground">
+                <div className="text-xs text-muted-foreground truncate" title={`${agent.pool_target.host}:${agent.pool_target.port}`}>
                   Pool: {agent.pool_target.host}:{agent.pool_target.port}
                 </div>
 

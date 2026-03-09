@@ -78,6 +78,17 @@ export function MessageTable({ messages, selectedMessageId, onSelectMessage, new
       <CardContent className="p-0 flex-1 overflow-hidden">
         <div className="overflow-auto h-full w-full">
           <table className="w-full text-sm table-fixed">
+            <colgroup>
+              {showSessionColumn && <col className="w-[140px]" />}
+              <col className="w-[120px]" />
+              <col className="w-[130px]" />
+              <col className="w-[190px]" />
+              <col className="w-[48px]" />
+              <col />
+              <col className="w-[56px]" />
+              <col className="w-[72px]" />
+              <col className="w-[80px]" />
+            </colgroup>
             <thead className="bg-muted sticky top-0 z-10">
               <tr>
                 {showSessionColumn && (
@@ -117,9 +128,9 @@ export function MessageTable({ messages, selectedMessageId, onSelectMessage, new
                   )}
                   <td className="p-3 font-mono text-xs">{formatTime(message.ts_recv)}</td>
                   <td className="p-3">{getDirectionBadge(message.direction)}</td>
-                  <td className="p-3 font-mono">{getMethod(message)}</td>
-                  <td className="p-3 font-mono text-xs">{getMessageId(message)}</td>
-                  <td className="p-3 font-mono text-xs max-w-xs overflow-hidden">
+                  <td className="p-3 font-mono truncate" title={getMethod(message)}>{getMethod(message)}</td>
+                  <td className="p-3 font-mono text-xs truncate">{getMessageId(message)}</td>
+                  <td className="p-3 font-mono text-xs truncate" title={JSON.stringify(message.decoded?.params || message.decoded?.result) ?? undefined}>
                     {truncate(
                       JSON.stringify(message.decoded?.params || message.decoded?.result),
                       50
